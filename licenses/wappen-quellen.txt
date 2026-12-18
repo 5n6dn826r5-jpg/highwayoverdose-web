@@ -1,0 +1,52 @@
+# Third-party assets
+
+## Flags (`dist/flags`, `dist/flag.min.css`)
+
+The flag SVGs and the `.fi` / `.fi-*` CSS classes come from
+[flag-icons](https://github.com/lipis/flag-icons):
+
+> Copyright (c) 2013 Panayiotis Lipiridis
+>
+> Released under the MIT License.
+
+## Coats of arms (`dist/coats`)
+
+The coat of arms SVGs were collected from public sources, mostly Wikimedia Commons.
+Each file there has its own license page. Before commercial use, check the source
+page of the emblems you use.
+
+### Files added in 6.5.0
+
+These files were downloaded from Wikimedia Commons on 2026-11-08 and passed through SVGO
+(metadata and comments removed, numbers shortened; the drawing is unchanged).
+Files under CC BY-SA keep that license, not MIT: if you modify and share them,
+share your version under the same license and credit the authors listed on the source page.
+
+| Code | Source file | License | Author (per Commons) |
+|------|-------------|---------|----------------------|
+| CD | [Coat of arms of the Democratic Republic of the Congo (grey spear)](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Democratic_Republic_of_the_Congo_(grey_spear).svg) | Public domain | Fenn-O-maniC |
+| CF | [Coat of arms of the Central African Republic](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Central_African_Republic.svg) | Public domain | see source page |
+| CG | [Coat of arms of the Republic of the Congo](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_Republic_of_the_Congo.svg) | Public domain | Louis Mühlemann, Fenn-O-maniC |
+| CU | [Coat of arms of Cuba](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Cuba.svg) | Public domain | Miguel Teurbe Tolón |
+| FM | [Seal of the Federated States of Micronesia](https://commons.wikimedia.org/wiki/File:Seal_of_the_Federated_States_of_Micronesia.svg) | Public domain | Aotearoa, Pbroks13 |
+| GM | [Coat of arms of The Gambia](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_The_Gambia.svg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Nicholas Potin (design), Fenn-O-maniC (vector) |
+| IR | [Emblem of Iran](https://commons.wikimedia.org/wiki/File:Emblem_of_Iran.svg) | Public domain | Madden |
+| LA | [Emblem of Laos (2025-)](https://commons.wikimedia.org/wiki/File:Emblem_of_Laos_(2025-).svg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | see source page |
+| MD | [Coat of arms of Moldova](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Moldova.svg) | Public domain | see source page |
+| MK | [Coat of arms of North Macedonia](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_North_Macedonia.svg) | Public domain | MacedonianBoy |
+| PS | [Coat of arms of Palestine](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Palestine.svg) | Public domain | Colohisto |
+| SG | [Coat of arms of Singapore](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Singapore.svg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | see source page |
+| SY | [Emblem of Syria (2025–present)](https://commons.wikimedia.org/wiki/File:Emblem_of_Syria_(2025%E2%80%93present).svg) | Public domain | see source page |
+| TW | [National Emblem of the Republic of China](https://commons.wikimedia.org/wiki/File:National_Emblem_of_the_Republic_of_China.svg) | Public domain | Sekisama |
+| TZ | [Coat of arms of Tanzania](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Tanzania.svg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | FischX |
+| VA | [Coat of arms of Vatican City (2023–present)](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Vatican_City_(2023%E2%80%93present).svg) | Public domain | Goran_tek-en |
+
+Micronesia (FM) uses a national seal and Iran (IR), Laos (LA), North Macedonia (MK), Syria (SY)
+and Taiwan (TW) use a national emblem rather than a coat of arms in the strict heraldic sense.
+
+## Using national emblems
+
+National emblems are official state symbols. Many countries restrict how they may be
+used (for example, in trademarks or in ways that suggest official endorsement),
+whatever the license of the image file. Follow the rules of the countries whose
+emblems you display.

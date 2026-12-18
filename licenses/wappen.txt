@@ -1,0 +1,4 @@
+Kennzeichen-Embleme (HIGHWAY OVERDOSE)
+- xk.svg (Kosovo), hr.svg (Kroatien): unverändert aus dem npm-Paket „coat-of-arms“ 6.5.0 (MIT; Quelldateien Wikimedia Commons, siehe Paket-NOTICE).
+- al-eagle.svg: Doppeladler aus AL.svg desselben Pakets, nur der Adler, weiß eingefärbt, auf den Umriss zugeschnitten.
+- rs-cross.svg: Serbisches Kreuz (Kreuz mit vier Feuerstählen) im roten Schild, für das Spiel neu gezeichnet.
