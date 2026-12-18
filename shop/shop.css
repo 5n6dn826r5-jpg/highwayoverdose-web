@@ -1,0 +1,122 @@
+/* HIGHWAY OVERDOSE · Webshop. Gestaltung nach Shop-Referenz/shop.css, begrenzt auf #shop-app und den Shop-Dialog.
+   Navigation, Sprachwahl und Konto-Menü der Website bleiben unverändert (site.css). Nur Darstellung. */
+#shop-app,.shop-dialog{--rd:#ff2438;--cond:italic 700 20px/1 HoRace,sans-serif;--cut:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 100%)}
+.shopwrap{padding-top:clamp(10px,2vw,22px)}
+#shop-app{color:#fff;font:500 16px/1.35 HoBody,sans-serif;margin:0 0 60px}
+#shop-app [hidden]{display:none!important}
+#shop-app .gem{width:24px;height:24px;flex:none;filter:drop-shadow(0 0 7px #27bfff5e)}
+#shop-app .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#shop-app button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#shop-app button:focus-visible,#shop-app a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Kopf */
+#shop-app .sh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 4%;min-height:clamp(98px,12vw,155px);border-bottom:1px solid #ffffff25;background:linear-gradient(90deg,#090b10 20%,#090b10a8 40%,transparent 80%),url(highway.webp) right 47% / 80% auto no-repeat}
+#shop-app .webcap{display:flex;gap:1.1em;margin-bottom:8px;font:600 clamp(12px,1.3vw,16px) HoNarrow,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#d3d8e6;text-decoration:none}
+#shop-app .webcap:hover{color:#fff}
+#shop-app .sh-head h1{font:var(--cond);font-size:clamp(35px,8vw,82px);margin:0;letter-spacing:-.02em;text-transform:uppercase}
+#shop-app .sh-head h1:before{content:'';display:inline-block;width:.12em;height:.68em;background:var(--rd);box-shadow:.2em 0 var(--rd),.4em 0 var(--rd);transform:skew(-16deg);margin:0 .61em 0 .1em}
+#shop-app .sh-leave{display:grid;place-items:center;width:44px;height:44px;flex:none;background:#0a0d16ac;color:#fff;border:1px solid #ffffff27}
+#shop-app .sh-leave svg{width:22px}
+/* Testmodus, Hinweise */
+#shop-app .shop-test{margin:12px 0 0;padding:12px 16px;border-left:3px solid #ffb020;background:#ffb0201a;color:#ffd58a}
+#shop-app .shop-status{min-height:1em;margin:0 0 12px;color:#b7c3d6;font-size:14px}
+#shop-app .shop-status:empty{margin:0}
+#shop-app .shop-status.ok{color:#86efbe}#shop-app .shop-status.warn{color:#ff8a95}
+#shop-app .dsub,#shop-app .dfine{color:#b7c3d6;font-size:14px;line-height:1.43;margin:0 0 15px;max-width:none}
+#shop-app .dfine{margin:15px 0 0}
+#shop-app .dnote{margin:8px 0 0;padding:9px 12px;border-left:3px solid #7fdbff;background:#7fdbff14;font-size:14px}
+/* Gast: Anmeldung; angemeldet: Fahrerleiste */
+#shop-app .shop-top{margin:12px 0}
+#shop-app .shop-login{max-width:536px;margin:0 auto;background:linear-gradient(120deg,#212936,#12161e);padding:14px 4%;border:1px solid #ffffff20;clip-path:var(--cut)}
+#shop-app .shop-login fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+#shop-app .shop-login label{font:600 15px HoBody,sans-serif;color:#fff;margin-top:6px}
+#shop-app .shop-login input{display:block;width:100%;min-height:46px;padding:10px;background:#0c0f15;border:1px solid #414958;color:#fff;font:500 16px HoBody,sans-serif}
+#shop-app .shop-login .action{margin-top:12px;justify-content:center;width:100%;min-height:48px;background:var(--rd);font:var(--cond);font-size:20px;text-transform:uppercase}
+#shop-app .shop-login small{display:block;margin-top:12px;color:#becade;font-size:14px}
+#shop-app .driver{background:linear-gradient(120deg,#212936,#12161e);padding:10px 4%;border:1px solid #ffffff20;clip-path:var(--cut)}
+#shop-app .driverline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:7px}
+#shop-app .who{margin:0;font:600 15px HoNarrow,sans-serif;letter-spacing:.035em;color:#c5ccdc;overflow-wrap:anywhere;min-width:0}
+#shop-app .who strong{color:#fff;font-weight:600}
+#shop-app .link{background:none;border:0;padding:0;color:#c6d3e6;font-size:14px;text-decoration:underline;flex:none;min-height:32px}
+#shop-app .balance{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap}
+#shop-app .balance>span{display:flex;align-items:center;gap:6px;font:var(--cond);font-size:clamp(15px,4.2vw,20px)}
+#shop-app .balance b{font-size:clamp(24px,6.6vw,32px);font-variant-numeric:tabular-nums}
+#shop-app .balance .cash{color:#ffd05c}
+#shop-app .plus{font:700 23px/1 HoNarrow,sans-serif;background:var(--rd);border:0;min-width:32px;min-height:32px;padding:0 10px 2px;transform:skewX(-11deg);margin-left:4px;color:#fff}
+/* Reiter */
+#shop-app .dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:14px 0}
+#shop-app .dtabs button{font:var(--cond);font-size:clamp(15px,4.5vw,20px);text-transform:uppercase;background:#1d2330;color:#fff;border:0;border-bottom:3px solid transparent;letter-spacing:.01em;padding:8px;min-height:48px;line-height:1.04;overflow-wrap:anywhere;clip-path:none}
+#shop-app .dtabs button.on{background:linear-gradient(100deg,#ff3148,#e71227);border-color:#ff6d79}
+#shop-app .dtabs button:active{filter:brightness(.82)}
+/* Pakete */
+#shop-app .ho-skin{margin:0}
+#shop-app .ho-card.ho-picked{background:#fff}
+#shop-app .ho-card.ho-picked .ho-inner{box-shadow:inset 0 0 0 2px #fff}
+/* Zeilen: Münzen tauschen, Premium-Pass, Stufen */
+#shop-app .drows{display:grid;gap:8px}
+#shop-app .dsrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;color:#fff;background:linear-gradient(100deg,#232a36 0%,#12161e 98%);box-shadow:inset 0 0 0 1px #ffffff18;min-height:76px;padding:8px 4%;clip-path:var(--cut);font:var(--cond);font-size:clamp(17px,4.9vw,22px);text-align:left;border:0;position:relative;isolation:isolate;transition:filter .25s,transform .25s}
+#shop-app .dsrow:disabled{cursor:default;filter:saturate(.6) brightness(.8)}
+#shop-app .dsrow:enabled:active{filter:brightness(.82)}
+#shop-app .dsl{flex:1;min-width:0}
+#shop-app .dsl small{display:block;font:600 16px HoNarrow,sans-serif;color:#c1cedf;margin-top:3px}
+#shop-app .dcost{display:flex;align-items:center;gap:7px;min-width:98px;justify-content:center;background:#314059;color:#eaf7ff;padding:11px 10px;box-shadow:inset 0 -2px #4fc4ff;clip-path:var(--cut);flex:none}
+#shop-app .dcost:after{content:'›';font:600 20px/1 HoBody,sans-serif;color:#b1d6fe;margin-left:4px}
+#shop-app .dsrow.coins{background:linear-gradient(100deg,#31271d 0%,#16161a 42%,#0b0f18de 92%),url(gold.webp) right 35% / cover}
+#shop-app .dsrow.coins .dsl{color:#ffe29e}
+#shop-app .dsrow.steps{background:linear-gradient(100deg,#181e30 0%,#101424e3 54%,#19152c9e),url(nacht.webp) center 70% / cover}
+#shop-app .dsrow.premium{background:linear-gradient(110deg,#ffdf94,#f19b1e 67%,#ffb326);color:#281905}
+#shop-app .dsrow.premium small{color:#3f280e}
+#shop-app .dsrow.premium .dcost{background:#28202a;box-shadow:none}
+#shop-app .dico{width:46px;height:46px;flex:none;display:grid;place-items:center;font-style:normal;font-size:27px;position:relative}
+#shop-app .dico svg{width:28px}
+#shop-app .steps .dico{border:1px solid #bba8ff6e;background:linear-gradient(145deg,#9c64ff52,#6a4bff21);color:#d9ccff;clip-path:var(--cut);font-size:24px}
+#shop-app .coinStack{display:block;width:46px;height:46px;flex:none;position:relative;filter:drop-shadow(0 3px 4px #0006)}
+#shop-app .coinStack.h1{--height:1}#shop-app .coinStack.h2{--height:2}#shop-app .coinStack.h3{--height:3}#shop-app .coinStack.h4{--height:4}
+#shop-app .coinStack b{position:absolute;bottom:5px;left:8px;width:28px;height:calc(7px * var(--height,1));border-radius:0 0 45% 45% / 0 0 6px 6px;background:repeating-linear-gradient(#7e401791 0 1px,transparent 1px 5px),linear-gradient(90deg,#ca6a11,#fff084 22%,#e09a25 52%,#af5204 76%,#ffc755)}
+#shop-app .coinStack b:before{content:'';position:absolute;top:-6px;left:0;right:0;height:10px;border-radius:100%;border:1px solid #fff1a7;box-shadow:inset 0 0 0 2px #e0992f;background:linear-gradient(150deg,#bc6100,#fff689)}
+#shop-app .coinStack b:nth-child(2){bottom:0;left:20px;scale:.76;transform-origin:bottom;height:calc(4px * var(--height,1))}
+#shop-app .coinStack b:last-child{bottom:0;left:-3px;scale:.77;transform-origin:bottom;height:7px}
+#shop-app .dsrow:first-child .coinStack b:not(:first-child),#shop-app .dsrow:nth-child(2) .coinStack b:last-child{display:none}
+@media(hover:hover){#shop-app .dsrow:enabled:hover{filter:brightness(1.18);transform:translateX(2px)}}
+@media(min-width:761px){#shop-app .driver{display:flex;justify-content:space-between;align-items:center;gap:20px}#shop-app .driverline{margin:0;justify-content:flex-start}#shop-app .balance{gap:40px}}
+@media(min-width:960px){#shop-app .drows{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#shop-app .dsrow{min-height:106px}#shop-app .dsrow.premium{grid-column:span 2}#shop-app .dico{margin:0 13px}#shop-app .coinStack{transform:scale(1.35)}}
+@media(max-width:760px){#shop-app .sh-head{padding-block:12px;min-height:88px}#shop-app .dtabs{margin:10px 0}#shop-app .dsub{font-size:13px;margin-bottom:12px}#shop-app .dsrow{min-height:73px}}
+@media(max-width:365px){#shop-app .driver{padding:10px}#shop-app .balance>span{font-size:14px}#shop-app .balance b{font-size:22px}#shop-app .dtabs button{padding:5px;font-size:15px}#shop-app .dsrow{gap:7px;padding-inline:9px}#shop-app .dcost{min-width:80px;padding-inline:7px}#shop-app .dsl small{font-size:14px}#shop-app .dico{width:38px;font-size:22px}#shop-app .coinStack{transform:scale(.8)}}
+@media(min-width:1040px) and (max-height:870px){#shop-app .sh-head{min-height:100px;padding-block:12px}#shop-app .sh-head h1{font-size:52px}#shop-app .driver{padding-block:8px}#shop-app .dtabs{margin:8px 0}#shop-app .ho-card .ho-scene{aspect-ratio:1.75}#shop-app .ho-card .ho-best{top:68cqw}}
+@media(prefers-reduced-motion:reduce){#shop-app .dsrow{transition:none}#shop-app .dsrow:hover{transform:none}}
+/* Dialoge: Bestätigungen (Tausch, Stufen, Premium) */
+.shop-dialog.sconf{border:1px solid #38404c;border-top:3px solid #8a9fff;margin:auto;background:#151923;color:#fff;padding:0;width:min(92%,420px);max-width:100%;max-height:92dvh;overflow-y:auto;scrollbar-width:thin;font:500 16px/1.35 HoBody,sans-serif;position:fixed;inset:0;height:fit-content}
+.shop-dialog.sconf::backdrop{background:#02040cce;backdrop-filter:blur(6px)}
+.shop-dialog.sconf[open]{animation:sh-pop .23s ease-out}
+.shop-dialog.coins,.shop-dialog.premium{border-top-color:#ffbf3f}
+.shop-dialog>div{display:block;max-width:none;padding:0;font-size:16px;justify-content:normal;align-items:normal}
+.shop-dialog.sconf .dlg-body{padding:0 18px}
+.shop-dialog.sconf h2{margin:0 -18px 8px;padding:24px 18px;font:italic 700 clamp(24px,7vw,32px)/1.04 HoRace,sans-serif;text-transform:uppercase;min-height:112px;display:flex;align-items:center;background:linear-gradient(90deg,#0a0b14ed,#0b0c1566),url(nacht.webp) center / cover;text-shadow:0 2px 6px #000}
+.shop-dialog.coins h2{background-image:linear-gradient(90deg,#0a0b14ed,#0b0c1530),url(gold.webp)}
+.shop-dialog.premium h2{color:#ffe5a0;background-image:linear-gradient(90deg,#100c0cef,#2116065a),url(gold.webp)}
+.shop-dialog.sconf dl{display:grid;grid-template-columns:1fr auto;gap:9px 5px;align-items:baseline;margin:8px 0 14px}
+.shop-dialog.sconf dt{font-size:15px;color:#cdd7e8}
+.shop-dialog.sconf dd{margin:0;font:italic 700 20px/1 HoRace,sans-serif;text-align:right}
+.shop-dialog.sconf p{font-size:14px;color:#ccd5e5}
+.shop-dialog .dlg-err{min-height:0;margin:0 0 6px;color:#ff8a95;font-size:14px}
+.shop-dialog .dlg-err:empty{display:none}
+.shop-dialog.sconf .dlg-act{display:grid;gap:8px;padding:0 18px 16px}
+.shop-dialog.sconf .dlg-act button,.shop-dialog .topacks{width:100%;min-height:48px;margin:0;color:#fff;border:0;padding:13px 22px;font:italic 700 18px/1 HoRace,sans-serif;text-transform:uppercase;clip-path:var(--cut);background:var(--rd);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.shop-dialog.sconf .dlg-act .ghost{background:#252b37}
+.shop-dialog.sconf .dlg-act .action:before{display:none}
+.shop-dialog .gem{width:22px;height:22px}
+/* Dialog: Paketdetails (Kauf mit echtem Geld) – Gestaltung aus shop/pakete.css */
+.shop-dialog.ho-dialog .dlg-body,.shop-dialog.ho-dialog .dlg-act{display:block}
+.shop-dialog.ho-dialog .ho-fine{margin:0 6cqw;padding-top:4cqw;text-align:left;font-size:14px;line-height:1.43;color:#b9c3d3}
+.shop-dialog.ho-dialog .ho-fine p{margin:0 0 8px}
+.shop-dialog.ho-dialog .dmoney{color:#fff;font-weight:600}
+.shop-dialog.ho-dialog .dlg-err{margin:0 6cqw;text-align:left}
+.shop-dialog.ho-dialog .ho-foot{padding-top:3cqw;background:#15171d}
+.shop-dialog.ho-dialog .ho-continue{border:0;padding:0 2em;min-height:48px}
+.shop-dialog.ho-dialog .ho-continue:before{display:none}
+.shop-dialog.ho-dialog .ho-continue span{transform:skewX(11deg)}
+@keyframes sh-pop{from{opacity:.3;translate:0 8px}to{opacity:1;translate:none}}
+@media(prefers-reduced-motion:reduce){.shop-dialog.sconf[open]{animation:none}}
+.shop-dialog.sconf dt{text-transform:none;letter-spacing:0;font-family:HoBody,sans-serif;font-weight:500}
+.shop-dialog.sconf .dlg-act button,.shop-dialog .topacks{max-width:none;justify-self:stretch;box-sizing:border-box}
+@media(min-width:530px) and (max-height:579px){.shop-dialog.ho-dialog{width:min(560px,94vw)}}
+.shop-dialog.sconf .dlg-act{grid-template-columns:minmax(0,1fr)}

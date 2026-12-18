@@ -13,10 +13,21 @@ const XP = (l) => (l <= 10 ? 800 : l <= 30 ? 1000 : 1200);
 const levelOf = (xp) => { let l = 0; while (l < 50 && xp >= XP(l + 1)) { xp -= XP(l + 1); l++; } return l; };
 const uuid = () => crypto.randomUUID();
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const GEM = '<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#7FDBFF"/><path d="M2 9h20L12 21z" fill="#3FB8E8"/><path d="M6 3l3 6h6l3-6z" fill="#C9F1FF"/><path d="M9 9l3 12 3-12z" fill="#5CCBF2"/></svg>';
-const STACKS = [[[0, 0]], [[-9, 4], [8, 0]], [[-11, 6], [0, -2], [11, 6]], [[-12, 8], [0, 6], [12, 8], [-6, -4], [6, -5]],
-  [[-15, 10], [-5, 9], [5, 10], [15, 9], [-10, -1], [0, -2], [10, -1], [0, -12]]];
-const stack = (i) => `<span class="dstack l${i + 1}">${STACKS[i].map(() => `<i>${GEM}</i>`).join('')}</span>`;   // Lage der Steine: site.css
+const GEM = '<img class="gem" src="shop/diamant.svg" alt="" aria-hidden="true" draggable="false">';
+// Paketmotive (Vorlage Shop-Referenz): Zuordnung über die Katalog-ID, Farben in shop/pakete.css (.ho-starter …)
+const MOTIFS = ['starter', 'turbo', 'nitro', 'overdrive', 'overdose'];
+const motif = (p) => { const k = String(p.id || '').replace(/^dia_/, ''); return MOTIFS.includes(k) ? k : 'starter'; };
+const ICO = {
+  both: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m5 5 6 7-6 7m9-14 6 7-6 7"/></svg>',
+  lock: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>',
+  close: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M5 5l14 14M5 19 19 5"/></svg>',
+  driver: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 13c0-6-4-10-10-10C6 3 2 8 2 14l2 6 11 1 7-4-1-4Z"/><path d="M20 9h-8l-3 3 4 3h8M5 17l3 1"/></svg>',
+  star: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>',
+};
+const scene = (k) => `<span class="ho-scene"><img src="shop/pakete/${k}.webp" draggable="false" alt=""><i></i></span>`;
+const meter = (n) => `<span aria-hidden="true" class="ho-meter">${[1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="ho-full"' : ''}></i>`).join('')}</span>`;
+const quantity = (n) => `<span class="ho-quantity"><img class="ho-gem" src="shop/diamant.svg" alt=""><strong>${nf(n)}</strong><span>${tr('Diamanten', 'Diamonds')}</span></span>`;
+const coinStack = (h) => `<i class="coinStack h${h}" aria-hidden="true"><b></b><b></b><b></b></i>`;
 const testMode = () => { try { if (new URLSearchParams(location.search).has('shoptest')) sessionStorage.setItem('ho.shopTest', '1'); return sessionStorage.getItem('ho.shopTest') === '1'; } catch { return false; } };
 
 // ---------------------------------------------------------------- Server
@@ -75,20 +86,33 @@ function offers() {
 const root = $('shop-app'), status = $('shop-status');
 const note = (m, kind = '') => { status.className = 'shop-status ' + kind; status.textContent = m; };
 
+/** günstigster Preis je Diamant unter den tatsächlich kaufbaren Paketen (nur wenn eindeutig) */
+function bestValue() {
+  if (!salesOpen()) return null;
+  const ps = packs().filter((p) => p.web_price_cents > 0 && p.diamonds > 0);
+  if (ps.length < 2) return null;
+  const per = (p) => p.web_price_cents / p.diamonds, min = Math.min(...ps.map(per));
+  const best = ps.filter((p) => per(p) === min);
+  return best.length === 1 ? best[0].id : null;
+}
 function packsHTML() {
-  const open = salesOpen(), signed = !!st.token;
-  return packs().map((p, i) => `<article class="dpack${st.pick === p.id ? ' picked' : ''}">
-      ${stack(i)}
-      <div class="dpi"><h3>${esc(p.name)}</h3><p>${nf(p.diamonds)} ${tr('Diamanten', 'diamonds')}</p></div>
-      <div class="dpb"><strong>${eur(p.web_price_cents)}</strong>
-        <button type="button" class="dbtn money" data-buy="${p.id}" ${open ? '' : 'disabled'}>${!open ? tr('Noch nicht freigeschaltet', 'Not available yet') : signed ? tr('Kaufen', 'Buy') : tr('Auswählen', 'Select')}</button></div>
-    </article>`).join('');
+  const open = salesOpen(), signed = !!st.token, best = bestValue();
+  const cards = packs().map((p, i) => {
+    const k = motif(p), act = !open ? tr('Noch nicht freigeschaltet', 'Not available yet') : signed ? tr('Kaufen', 'Buy') : tr('Auswählen', 'Select');
+    return `<button type="button" class="ho-card ho-${k}${st.pick === p.id ? ' ho-picked' : ''}" data-buy="${p.id}" ${open ? 'aria-haspopup="dialog"' : 'disabled'}
+        aria-label="${esc(p.name)}, ${nf(p.diamonds)} ${tr('Diamanten', 'diamonds')}, ${eur(p.web_price_cents)} – ${act}">
+      <span class="ho-inner"><span class="ho-cardhead"><span class="ho-title">${esc(p.name)}</span>${meter(Math.min(5, i + 1))}</span>${scene(k)}${quantity(p.diamonds)}
+      <span class="ho-price"><span>${eur(p.web_price_cents)}</span>${open ? ICO.both : `<small>${act}</small>`}</span>
+      ${best === p.id ? `<span class="ho-best">${tr('Bester Stückpreis', 'Best value per diamond')}</span>` : ''}</span></button>`;
+  }).join('');
+  return `<p class="dsub">${esc(root.dataset.lead || '')}</p><div class="ho-skin"><div class="ho-grid">${cards}</div></div>`;
 }
 function exchangeHTML() {
   const have = st.wallet ? st.wallet.diamonds : 0;
   return `<p class="dsub">${tr('Ausgabe aus deinem Diamanten-Guthaben – kein Echtgeld. Die Münzen erscheinen beim nächsten Öffnen des Spiels.', 'Spent from your diamond balance – no real money. The coins appear the next time you open the game.')}</p>
-    ${st.cat.exchange.map((e) => `<div class="dex"><span>${GEM}<b>${nf(e.diamonds)}</b></span><span class="arrow">→</span><span><b>${nf(e.coins)}</b> ${tr('Münzen', 'coins')}</span>
-      <button type="button" class="dbtn" data-ex="${e.id}" ${st.token ? '' : 'disabled'}>${have >= e.diamonds ? tr('Tauschen', 'Exchange') : tr('Ansehen', 'View')}</button></div>`).join('')}`;
+    <div class="drows">${st.cat.exchange.map((e, i) => `<button type="button" class="dsrow coins" data-ex="${e.id}" ${st.token ? '' : 'disabled'}>
+      ${coinStack(i + 1)}<span class="dsl">${nf(e.coins)} ${tr('Münzen', 'coins')}<small>${have >= e.diamonds ? tr('Tauschen', 'Exchange') : tr('Ansehen', 'View')}</small></span>
+      <span class="dcost">${GEM}${nf(e.diamonds)}</span></button>`).join('')}</div>`;
 }
 function passHTML() {
   const o = offers();
@@ -98,18 +122,19 @@ function passHTML() {
   if (st.token && o.left <= 0) return head + `<p class="dnote">${tr('Du hast die letzte Stufe erreicht.', 'You have reached the last tier.')}</p>`;
   const list = st.token ? o.list : st.cat.skip.map((p) => ({ tiers: p.tiers, cost: p.diamonds }));
   const pi = premium(), has = st.save && st.save.pass && st.save.pass.premium === season().id;
-  const prem = pi ? `<div class="dex dprem"><span><b>${tr('Premium-Pass', 'Premium Pass')}</b></span><span class="muted">${has ? tr('Schon freigeschaltet', 'Already unlocked') : tr('Diese Saison', 'This season')}</span><span></span>
-    ${has ? '' : `<button type="button" class="dbtn" data-prem ${st.token ? '' : 'disabled'}>${GEM} ${nf(pi.dia_price)}</button>`}</div>` : '';
-  return head + prem + list.map((x) => `<div class="dex"><span><b>${x.end ? tr('Bis zum Ende', 'To the end') : `${x.tiers} ${x.tiers === 1 ? tr('Stufe', 'tier') : tr('Stufen', 'tiers')}`}</b></span>
-      <span class="muted">${st.token ? `${tr('Stufe', 'Tier')} ${o.lvl} → ${o.lvl + x.tiers}` : ''}</span><span></span>
-      <button type="button" class="dbtn" data-skip="${x.tiers}" data-cost="${x.cost}" ${st.token ? '' : 'disabled'}>${GEM} ${nf(x.cost)}</button></div>`).join('')
+  const prem = !pi ? '' : has
+    ? `<div class="dsrow premium done"><i class="dico">${ICO.star}</i><span class="dsl">${tr('Premium-Pass', 'Premium Pass')}<small>${tr('Schon freigeschaltet', 'Already unlocked')}</small></span></div>`
+    : `<button type="button" class="dsrow premium" data-prem ${st.token ? '' : 'disabled'}><i class="dico">${ICO.star}</i><span class="dsl">${tr('Premium-Pass', 'Premium Pass')}<small>${tr('Diese Saison', 'This season')}</small></span><span class="dcost">${GEM}${nf(pi.dia_price)}</span></button>`;
+  return head + '<div class="drows">' + prem + list.map((x) => `<button type="button" class="dsrow steps" data-skip="${x.tiers}" data-cost="${x.cost}" ${st.token ? '' : 'disabled'}>
+      <i class="dico" aria-hidden="true">${x.end ? '»' : `+${x.tiers}`}</i><span class="dsl">${x.end ? tr('Bis zum Ende', 'To the end') : `${x.tiers} ${x.tiers === 1 ? tr('Stufe', 'tier') : tr('Stufen', 'tiers')}`}<small>${st.token ? `${tr('Stufe', 'Tier')} ${o.lvl} → ${o.lvl + x.tiers}` : '&nbsp;'}</small></span>
+      <span class="dcost">${GEM}${nf(x.cost)}</span></button>`).join('') + '</div>'
     + `<p class="dfine">${tr('Premium-Belohnungen gibt es nur mit dem Premium-Pass. Ein Stufenkauf schaltet ihn nicht frei.', 'Premium rewards require the Premium Pass. Buying tiers does not unlock it.')}</p>`;
 }
 const premium = () => st.cat.items.find((i) => i.kind === 'premium' && i.dia_price != null) || null;
 function confirmPremium() {
   const pi = premium(); if (!pi) return;
   const have = st.wallet ? st.wallet.diamonds : 0, cost = pi.dia_price, p = (st.save && st.save.profile) || {};
-  if (have < cost) { ask(`<h2>${tr('Premium-Pass', 'Premium Pass')}</h2>` + shortHTML(cost), '', null); bindShort(); return; }
+  if (have < cost) { ask(`<h2>${tr('Premium-Pass', 'Premium Pass')}</h2>` + shortHTML(cost), '', null, 'premium'); bindShort(); return; }
   ask(`<h2>${tr('Premium-Pass', 'Premium Pass')}</h2><dl>${row(tr('Saison', 'Season'), esc(season().id || ''))}${row(tr('Preis', 'Price'), `${nf(cost)} ${tr('Diamanten', 'diamonds')}`)}${row(tr('Diamanten danach', 'Diamonds after'), nf(have - cost))}</dl>
     <p class="dfine">${tr('Schaltet die Premium-Reihe der laufenden Saison frei. Für', 'Unlocks the premium track of the current season. For')} <strong>${esc(p.name || st.email)}</strong>.</p>`,
   `${GEM} ${tr(`${nf(cost)} Diamanten ausgeben`, `Spend ${nf(cost)} diamonds`)}`,
@@ -117,18 +142,18 @@ function confirmPremium() {
     if (!p.pid || !p.token) { box.textContent = tr('Dein Online-Profil fehlt noch. Öffne einmal das Spiel mit diesem Konto.', 'Your online profile is missing. Open the game once with this account.'); return; }
     const r = await spend(`prem:${season().id}:${cost}`, 'autobahn_shop_premium', { p_player: p.pid, p_secret: p.token, p_season: season().id, p_cost: cost }, box);
     if (r) { dlg.close(); if (st.save && st.save.pass) st.save.pass.premium = season().id; note(tr('Premium-Pass freigeschaltet.', 'Premium Pass unlocked.'), 'ok'); render(); }
-  });
+  }, 'premium');
 }
 function accountHTML() {
   if (!st.token) return '';
   const name = st.save && st.save.profile && st.save.profile.name, id = st.save && st.save.profile && st.save.profile.driverId;
   const pend = ((st.wallet && st.wallet.orders) || []).filter((o) => o.status === 'pending');
-  return `<div class="dacc">
-      <p class="who">${tr('Angemeldet als', 'Signed in as')} <strong>${esc(name || st.email)}</strong>${/^[1-9][0-9]{7}$/.test(id || '') ? ` · ${tr('Fahrer-ID', 'Driver ID')} ${id}` : ''}</p>
-      <div class="dbal">${GEM}<b>${st.wallet ? nf(st.wallet.diamonds) : '–'}</b><span>${tr('Diamanten', 'diamonds')}</span>
-        <span class="coins"><b>${nf(coins())}</b> ${tr('Münzen', 'coins')}</span></div>
-      ${pend.length ? `<p class="dnote">${tr('Zahlung wird geprüft', 'Payment is being verified')} (${pend.length}). <button type="button" class="link" data-check>${tr('Status prüfen', 'Check status')}</button></p>` : ''}
-      <button type="button" class="link" id="shop-signout">${tr('Abmelden', 'Sign out')}</button></div>`;
+  return `<section class="driver" aria-label="${tr('Spielkonto', 'Game account')}">
+      <div class="driverline"><p class="who"><span class="sr">${tr('Angemeldet als', 'Signed in as')} </span><strong>${esc(name || st.email)}</strong>${/^[1-9][0-9]{7}$/.test(id || '') ? `<span aria-hidden="true"> / </span><span class="sr">${tr('Fahrer-ID', 'Driver ID')} </span>#${id}` : ''}</p>
+        <button type="button" class="link" id="shop-signout">${tr('Abmelden', 'Sign out')}</button></div>
+      <div class="balance"><span class="gems">${GEM}<b>${st.wallet ? nf(st.wallet.diamonds) : '–'}</b> ${tr('Diamanten', 'Diamonds')}<button type="button" class="plus" data-dt="kaufen" aria-label="${tr('Diamanten kaufen', 'Buy diamonds')}">+</button></span>
+        <span class="cash"><b>${nf(coins())}</b> ${tr('Münzen', 'Coins')}</span></div>
+      ${pend.length ? `<p class="dnote">${tr('Zahlung wird geprüft', 'Payment is being verified')} (${pend.length}). <button type="button" class="link" data-check>${tr('Status prüfen', 'Check status')}</button></p>` : ''}</section>`;
 }
 function render() {
   $('shop-account').innerHTML = accountHTML();
@@ -138,14 +163,20 @@ function render() {
     : st.tab === 'tauschen' ? exchangeHTML() : passHTML();
   $('shop-test').hidden = !(isTest() && salesOpen());
   const so = $('shop-signout'); if (so) so.onclick = signOut;
+  const pl = $('shop-account').querySelector('[data-dt]'); if (pl) pl.onclick = () => { st.tab = 'kaufen'; render(); };
   const ck = root.querySelector('[data-check]'); if (ck) ck.onclick = () => pollOrders(true);
 }
 
 // ---------------------------------------------------------------- Dialog (Vorschau vor jeder Buchung)
 const dlg = $('shop-dialog');
-function ask(html, okText, onOk) {
+function ask(html, okText, onOk, kind = 'steps') {
+  const pkg = kind.startsWith('pkg:');
+  dlg.className = pkg ? `shop-dialog ho-skin ho-dialog ho-${kind.slice(4)}` : `shop-dialog sconf ${kind}`;
   dlg.querySelector('.dlg-body').innerHTML = html + '<p class="dlg-err" role="status"></p>';
+  dlg.querySelector('.dlg-act').classList.toggle('ho-foot', pkg);
+  dlg.querySelector('[data-close]').classList.toggle('ho-cancel', pkg);
   const ok = dlg.querySelector('[data-ok]');
+  ok.classList.toggle('ho-continue', pkg);
   ok.hidden = !okText; ok.disabled = false; ok.innerHTML = okText || '';
   ok.onclick = async () => {
     if (st.busy) return;
@@ -170,8 +201,8 @@ function errText(r) {
 }
 function shortHTML(cost) {
   const have = st.wallet ? st.wallet.diamonds : 0;
-  return `<p>${tr('Kosten', 'Cost')}: ${nf(cost)} · ${tr('Guthaben', 'Balance')}: ${nf(have)}</p><p><strong>${tr('Dir fehlen', 'You are short')} ${nf(cost - have)} ${tr('Diamanten', 'diamonds')}.</strong></p>
-    <p><button type="button" class="link" data-topacks>${tr('Zu den Diamant-Paketen', 'See diamond packs')}</button></p>`;
+  return `<dl>${row(tr('Kosten', 'Cost'), `${nf(cost)} ${tr('Diamanten', 'diamonds')}`)}${row(tr('Guthaben', 'Balance'), `${nf(have)} ${tr('Diamanten', 'diamonds')}`)}</dl><p><strong>${tr('Dir fehlen', 'You are short')} ${nf(cost - have)} ${tr('Diamanten', 'diamonds')}.</strong></p>
+    <p><button type="button" class="topacks" data-topacks>${tr('Zu den Diamant-Paketen', 'See diamond packs')}</button></p>`;
 }
 function bindShort() { const t = dlg.querySelector('[data-topacks]'); if (t) t.onclick = () => { dlg.close(); st.tab = 'kaufen'; render(); }; }
 
@@ -187,15 +218,15 @@ async function spend(key, fn, args, errBox) {
 }
 function confirmExchange(e) {
   const have = st.wallet ? st.wallet.diamonds : 0;
-  if (have < e.diamonds) { ask(`<h2>${tr('Münzen tauschen', 'Exchange for coins')}</h2>` + shortHTML(e.diamonds), '', null); bindShort(); return; }
+  if (have < e.diamonds) { ask(`<h2>${tr('Münzen tauschen', 'Exchange for coins')}</h2>` + shortHTML(e.diamonds), '', null, 'coins'); bindShort(); return; }
   ask(`<h2>${tr('Münzen tauschen', 'Exchange for coins')}</h2><dl>${row(tr('Du bekommst', 'You get'), `${nf(e.coins)} ${tr('Münzen', 'coins')}`)}${row(tr('Kosten', 'Cost'), `${nf(e.diamonds)} ${tr('Diamanten', 'diamonds')}`)}${row(tr('Diamanten danach', 'Diamonds after'), nf(have - e.diamonds))}</dl>
     <p class="dfine">${tr('Für', 'For')} <strong>${esc((st.save && st.save.profile && st.save.profile.name) || st.email)}</strong>. ${tr('Kein Rücktausch.', 'No exchange back.')}</p>`,
   `${GEM} ${tr(`${nf(e.diamonds)} Diamanten tauschen`, `Exchange ${nf(e.diamonds)} diamonds`)}`,
-  async (box) => { const r = await spend(`ex:${e.id}:${e.diamonds}`, 'autobahn_shop_exchange', { p_id: e.id, p_cost: e.diamonds }, box); if (r) { dlg.close(); note(tr(`${nf(e.coins)} Münzen gebucht. Sie erscheinen beim nächsten Öffnen des Spiels.`, `${nf(e.coins)} coins booked. They appear the next time you open the game.`), 'ok'); render(); } });
+  async (box) => { const r = await spend(`ex:${e.id}:${e.diamonds}`, 'autobahn_shop_exchange', { p_id: e.id, p_cost: e.diamonds }, box); if (r) { dlg.close(); note(tr(`${nf(e.coins)} Münzen gebucht. Sie erscheinen beim nächsten Öffnen des Spiels.`, `${nf(e.coins)} coins booked. They appear the next time you open the game.`), 'ok'); render(); } }, 'coins');
 }
 function confirmSkip(tiers, cost) {
   const lvl = level(), have = st.wallet ? st.wallet.diamonds : 0;
-  if (have < cost) { ask(`<h2>${tr('Stufen überspringen', 'Skip tiers')}</h2><p>${tr('Stufe', 'Tier')} ${lvl} → ${lvl + tiers}</p>` + shortHTML(cost), '', null); bindShort(); return; }
+  if (have < cost) { ask(`<h2>${tr('Stufen überspringen', 'Skip tiers')}</h2><p>${tr('Stufe', 'Tier')} ${lvl} → ${lvl + tiers}</p>` + shortHTML(cost), '', null, 'steps'); bindShort(); return; }
   ask(`<h2>${tr('Stufen überspringen', 'Skip tiers')}</h2><dl>${row(tr('Aktuelle Stufe', 'Current tier'), lvl)}${row(tr('Zielstufe', 'Target tier'), lvl + tiers)}${row(tr('Preis', 'Price'), `${nf(cost)} ${tr('Diamanten', 'diamonds')}`)}${row(tr('Diamanten danach', 'Diamonds after'), nf(have - cost))}</dl>
     <p class="dfine">${tr(`Die Belohnungen der Stufen ${lvl + 1}–${lvl + tiers} kannst du danach im Spiel abholen (Premium nur mit Premium-Pass). Für`, `Rewards for tiers ${lvl + 1}–${lvl + tiers} can then be claimed in the game (premium only with the Premium Pass). For`)} <strong>${esc((st.save && st.save.profile && st.save.profile.name) || st.email)}</strong>.</p>`,
   `${GEM} ${tr(`${nf(cost)} Diamanten ausgeben`, `Spend ${nf(cost)} diamonds`)}`,
@@ -207,10 +238,14 @@ function confirmSkip(tiers, cost) {
 function confirmBuy(p) {
   st.pick = p.id; try { sessionStorage.setItem('ho.shopPick', p.id); } catch { /* egal */ }
   if (!st.token) { render(); note(tr(`${p.name} ausgewählt. Melde dich mit deinem Spielkonto an, um zu kaufen.`, `${p.name} selected. Sign in with your game account to buy.`)); $('email').focus(); return; }
-  ask(`<h2>${esc(p.name)} ${tr('kaufen', '')}</h2><dl>${row(tr('Paket', 'Pack'), `${nf(p.diamonds)} ${tr('Diamanten', 'diamonds')}`)}${row(tr('Preis', 'Price'), eur(p.web_price_cents))}${row(tr('Für', 'For'), esc((st.save && st.save.profile && st.save.profile.name) || st.email))}</dl>
-    <p class="dmoney">${tr('Kauf mit echtem Geld über Stripe', 'Real-money purchase via Stripe')}${isTest() ? ` · <strong>${tr('Testmodus, keine echte Zahlung', 'Test mode, no real payment')}</strong>` : ''}</p>
-    <p class="dfine">${tr('Die Diamanten werden nach der Zahlungsbestätigung sofort deinem Spielkonto gutgeschrieben. Mit dem Kauf stimmst du zu, dass die Leistung sofort erbracht wird; dein Widerrufsrecht erlischt damit.', 'The diamonds are added to your game account as soon as the payment is confirmed. By buying you agree to immediate delivery; your right of withdrawal then expires.')}</p>`,
-  tr('Weiter zur Zahlung', 'Continue to payment'),
+  const k = motif(p), who = esc((st.save && st.save.profile && st.save.profile.name) || st.email);
+  ask(`<div class="ho-detail"><div class="ho-top"><span class="ho-kicker"><i></i>${tr('Diamantpaket', 'Diamond pack')}</span><button type="button" class="ho-close" data-x aria-label="${tr('Schließen', 'Close')}">${ICO.close}</button></div>
+    <div class="ho-current"><h2 id="ho-name">${esc(p.name)}</h2>${scene(k)}${quantity(p.diamonds)}</div>
+    <div class="ho-check"><span class="ho-recipient"><span class="ho-id">${ICO.driver}</span><span><small>${tr('Fahrer', 'Driver')}</small><b class="ho-user">${who}</b></span></span>
+      <span class="ho-total"><small>${tr('Gesamtpreis', 'Total')}</small><b>${eur(p.web_price_cents)}</b></span></div>
+    <div class="ho-fine"><p class="dmoney">${tr('Kauf mit echtem Geld über Stripe', 'Real-money purchase via Stripe')}${isTest() ? ` · <strong>${tr('Testmodus, keine echte Zahlung', 'Test mode, no real payment')}</strong>` : ''}</p>
+    <p class="dfine">${tr('Die Diamanten werden nach der Zahlungsbestätigung sofort deinem Spielkonto gutgeschrieben. Mit dem Kauf stimmst du zu, dass die Leistung sofort erbracht wird; dein Widerrufsrecht erlischt damit.', 'The diamonds are added to your game account as soon as the payment is confirmed. By buying you agree to immediate delivery; your right of withdrawal then expires.')}</p></div></div>`,
+  `${ICO.lock}<span>${tr('Weiter zur Zahlung', 'Continue to payment')}</span>${ICO.both}`,
   async (box) => {
     if (!alive()) { box.textContent = errText({ err: 'auth' }); return; }
     try {
@@ -218,7 +253,8 @@ function confirmBuy(p) {
       if (r && r.url && /^https:\/\/checkout\.stripe\.com\//.test(r.url)) { sessionStorage.setItem('ho.shopOrder', r.order); location.href = r.url; return; }
       box.textContent = errText(r || {});
     } catch (e) { let b = {}; try { b = JSON.parse(e.body); } catch { /* leer */ } box.textContent = errText(b); }
-  });
+  }, `pkg:${k}`);
+  const x = dlg.querySelector('[data-x]'); if (x) x.onclick = () => dlg.close();
 }
 
 // ---------------------------------------------------------------- Laden, Anmeldung, Status
