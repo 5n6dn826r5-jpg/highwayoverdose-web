@@ -97,10 +97,27 @@ function passHTML() {
   if (!season().active) return head + `<p class="dnote">${tr('Gerade läuft keine Saison. Stufen können nicht gekauft werden.', 'No season is running. Tiers cannot be bought right now.')}</p>`;
   if (st.token && o.left <= 0) return head + `<p class="dnote">${tr('Du hast die letzte Stufe erreicht.', 'You have reached the last tier.')}</p>`;
   const list = st.token ? o.list : st.cat.skip.map((p) => ({ tiers: p.tiers, cost: p.diamonds }));
-  return head + list.map((x) => `<div class="dex"><span><b>${x.end ? tr('Bis zum Ende', 'To the end') : `${x.tiers} ${x.tiers === 1 ? tr('Stufe', 'tier') : tr('Stufen', 'tiers')}`}</b></span>
+  const pi = premium(), has = st.save && st.save.pass && st.save.pass.premium === season().id;
+  const prem = pi ? `<div class="dex dprem"><span><b>${tr('Premium-Pass', 'Premium Pass')}</b></span><span class="muted">${has ? tr('Schon freigeschaltet', 'Already unlocked') : tr('Diese Saison', 'This season')}</span><span></span>
+    ${has ? '' : `<button type="button" class="dbtn" data-prem ${st.token ? '' : 'disabled'}>${GEM} ${nf(pi.dia_price)}</button>`}</div>` : '';
+  return head + prem + list.map((x) => `<div class="dex"><span><b>${x.end ? tr('Bis zum Ende', 'To the end') : `${x.tiers} ${x.tiers === 1 ? tr('Stufe', 'tier') : tr('Stufen', 'tiers')}`}</b></span>
       <span class="muted">${st.token ? `${tr('Stufe', 'Tier')} ${o.lvl} → ${o.lvl + x.tiers}` : ''}</span><span></span>
       <button type="button" class="dbtn" data-skip="${x.tiers}" data-cost="${x.cost}" ${st.token ? '' : 'disabled'}>${GEM} ${nf(x.cost)}</button></div>`).join('')
     + `<p class="dfine">${tr('Premium-Belohnungen gibt es nur mit dem Premium-Pass. Ein Stufenkauf schaltet ihn nicht frei.', 'Premium rewards require the Premium Pass. Buying tiers does not unlock it.')}</p>`;
+}
+const premium = () => st.cat.items.find((i) => i.kind === 'premium' && i.dia_price != null) || null;
+function confirmPremium() {
+  const pi = premium(); if (!pi) return;
+  const have = st.wallet ? st.wallet.diamonds : 0, cost = pi.dia_price, p = (st.save && st.save.profile) || {};
+  if (have < cost) { ask(`<h2>${tr('Premium-Pass', 'Premium Pass')}</h2>` + shortHTML(cost), '', null); bindShort(); return; }
+  ask(`<h2>${tr('Premium-Pass', 'Premium Pass')}</h2><dl>${row(tr('Saison', 'Season'), esc(season().id || ''))}${row(tr('Preis', 'Price'), `${nf(cost)} ${tr('Diamanten', 'diamonds')}`)}${row(tr('Diamanten danach', 'Diamonds after'), nf(have - cost))}</dl>
+    <p class="dfine">${tr('Schaltet die Premium-Reihe der laufenden Saison frei. Für', 'Unlocks the premium track of the current season. For')} <strong>${esc(p.name || st.email)}</strong>.</p>`,
+  `${GEM} ${tr(`${nf(cost)} Diamanten ausgeben`, `Spend ${nf(cost)} diamonds`)}`,
+  async (box) => {
+    if (!p.pid || !p.token) { box.textContent = tr('Dein Online-Profil fehlt noch. Öffne einmal das Spiel mit diesem Konto.', 'Your online profile is missing. Open the game once with this account.'); return; }
+    const r = await spend(`prem:${season().id}:${cost}`, 'autobahn_shop_premium', { p_player: p.pid, p_secret: p.token, p_season: season().id, p_cost: cost }, box);
+    if (r) { dlg.close(); if (st.save && st.save.pass) st.save.pass.premium = season().id; note(tr('Premium-Pass freigeschaltet.', 'Premium Pass unlocked.'), 'ok'); render(); }
+  });
 }
 function accountHTML() {
   if (!st.token) return '';
@@ -146,6 +163,8 @@ function errText(r) {
     range: tr('So viele Stufen sind nicht mehr übrig. Es wurde nichts gebucht.', 'Not that many tiers are left. Nothing was charged.'),
     max: tr('Du hast die letzte Stufe schon erreicht.', 'You have already reached the last tier.'),
     closed: tr('Der Verkauf ist noch nicht freigeschaltet.', 'Sales are not enabled yet.'),
+    owned: tr('Du hast den Premium-Pass schon.', 'You already have the Premium Pass.'),
+    player: tr('Dein Online-Profil passt nicht. Öffne einmal das Spiel mit diesem Konto.', 'Your online profile does not match. Open the game once with this account.'),
     auth: tr('Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.', 'Your session expired. Please sign in again.') })[r.err]
     || tr('Das hat nicht geklappt. Es wurde nichts gebucht.', 'That did not work. Nothing was charged.');
 }
@@ -250,6 +269,7 @@ $('shop-body').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.buy) confirmBuy(packs().find((p) => p.id === b.dataset.buy));
   else if (b.dataset.ex) confirmExchange(st.cat.exchange.find((x) => x.id === b.dataset.ex));
+  else if (b.hasAttribute('data-prem')) confirmPremium();
   else if (b.dataset.skip) confirmSkip(Number(b.dataset.skip), Number(b.dataset.cost));
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && alive()) { loadWallet(); if (st.order) pollOrders(false); } });

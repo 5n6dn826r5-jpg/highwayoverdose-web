@@ -444,3 +444,5 @@ form small{display:block;color:#aeb5bf;font-size:14px;line-height:1.45}
 .dstack.l5 i:nth-child(6){transform:translate(calc(-50% + 0px),calc(-50% + -2px))}
 .dstack.l5 i:nth-child(7){transform:translate(calc(-50% + 10px),calc(-50% + -1px))}
 .dstack.l5 i:nth-child(8){transform:translate(calc(-50% + 0px),calc(-50% + -12px))}
+
+.draft{padding:12px 16px;border-left:3px solid #ffb020;background:#ffb0201a;color:#ffd58a}
