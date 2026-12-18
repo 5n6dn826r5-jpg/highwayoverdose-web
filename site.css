@@ -359,3 +359,88 @@ form small{display:block;color:#aeb5bf;font-size:14px;line-height:1.45}
 .live.soon.google small{margin-bottom:-3px}
 .stores:has(.soon){align-items:flex-start}
 .stores .live.soon{margin-block:0}
+
+/* ---------------------------------------------------------------- Shop: Diamanten */
+.shop{margin-top:44px;--dia:#7fdbff}
+.shop .gem{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 6px #7fdbff66)}
+.shop-test{margin:0 0 18px;padding:12px 16px;border-left:3px solid #ffb020;background:#ffb0201a;color:#ffd58a}
+.shop-top{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:26px}
+.shop-login fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.shop-login label{font-weight:600;color:var(--silver)}
+.shop-login input{min-height:48px;padding:0 14px;background:#0d0f13;border:1px solid #343841;color:white;font:inherit}
+.shop-login small{display:block;margin-top:4px;color:var(--muted)}
+.shop-login[hidden]{display:none}
+.dacc{border:1px solid #343841;background:linear-gradient(120deg,#1b1e24,#121419);padding:20px 22px;display:grid;gap:10px}
+.dacc .who{margin:0;color:var(--silver)}
+.dbal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:italic 700 20px/1 Cond,sans-serif}
+.dbal .gem{width:34px;height:34px}
+.dbal b{font-size:40px}
+.dbal .coins{margin-left:auto;color:#f2c230}
+.dbal .coins b{font-size:26px}
+.link{background:none;border:0;padding:0;color:var(--silver);text-decoration:underline;font:inherit;cursor:pointer;justify-self:start}
+.dtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 18px}
+.dtabs button{min-height:48px;border:0;background:#1b1e24;color:var(--silver);clip-path:var(--cut);font:italic 700 18px/1 Cond,sans-serif;text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.dtabs button.on{background:var(--red);color:white}
+.shop-status{min-height:1.4em;margin:0 0 14px}
+.shop-status.ok{color:#2ee07a}.shop-status.warn{color:#ff6b78}
+#shop-body{display:grid;gap:10px}
+.dpack{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px 14px 10px;background:#15171c;border:1px solid #2b2f37;clip-path:var(--cut)}
+.dpack.picked{border-color:var(--dia);box-shadow:inset 0 0 0 1px var(--dia)}
+.dpi h3{margin:0;font:italic 800 26px/1 Cond,sans-serif;text-transform:uppercase}
+.dpi p{margin:4px 0 0;color:var(--dia);font:600 18px/1.1 Cond,sans-serif}
+.dpb{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dpb strong{font:800 24px/1 Cond,sans-serif;white-space:nowrap}
+.dbtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border:0;background:var(--red);color:white;clip-path:var(--cut);font:italic 700 17px/1 Cond,sans-serif;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.dbtn .gem{width:16px;height:16px}
+.dbtn:disabled{background:#2b2f37;color:var(--muted);cursor:default}
+.dstack{position:relative;display:block;width:70px;height:58px}
+.dstack i{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y)))}
+.dstack .gem{width:26px;height:26px;filter:drop-shadow(0 2px 4px #000a) drop-shadow(0 0 6px #7fdbff59)}
+.dex{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 16px;background:#15171c;border:1px solid #2b2f37;font:700 20px/1 Cond,sans-serif}
+.dex>span:first-child{display:inline-flex;align-items:center;gap:8px}
+.dex .muted,.dex .arrow{color:var(--muted)}
+.dsub{margin:0 0 6px;color:var(--silver)}
+.dfine{margin:12px 0 0;color:var(--muted);font-size:.92em}
+.dnote{margin:4px 0;padding:10px 14px;border-left:3px solid var(--dia);background:#7fdbff14}
+.dmoney{padding:10px 14px;border:1px solid #ff243866;background:#ff24381a;font-weight:600}
+.shop-dialog{max-width:min(520px,92vw);border:1px solid #343841;background:#14161b;color:white;padding:26px 24px}
+.shop-dialog::backdrop{background:#000b}
+.shop-dialog h2{margin:0 0 14px;font:italic 800 30px/1 Cond,sans-serif;text-transform:uppercase}
+.shop-dialog dl{display:grid;grid-template-columns:1fr auto;gap:8px 18px;margin:0 0 12px}
+.shop-dialog dt{color:var(--silver)}.shop-dialog dd{margin:0;text-align:right;font-weight:700}
+.dlg-err{min-height:1.2em;color:#ff6b78}
+.dlg-act{display:grid;gap:8px}
+.dlg-act .action{margin:6px 0 0;display:flex;align-items:center;gap:10px}
+.dlg-act .action[hidden]{display:none}
+.dlg-act .ghost{min-height:48px;border:1px solid #343841;background:none;color:white;font:italic 700 18px/1 Cond,sans-serif;text-transform:uppercase;cursor:pointer}
+@media (min-width:900px){.shop-top{grid-template-columns:1fr 1fr;align-items:start}}
+@media (max-width:420px){.dpack{grid-template-columns:58px minmax(0,1fr)}.dpb{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}.dex{grid-template-columns:auto auto minmax(0,1fr);}.dex .dbtn{grid-column:1/-1;justify-content:center}.dtabs button{font-size:15px}}
+.shop-dialog[open]{display:block;position:fixed;inset:0;margin:auto;height:fit-content;max-height:92vh;overflow:auto;width:min(520px,92vw);grid-template-columns:none}
+.shop-dialog .dlg-body{display:block}
+.shop-dialog .dlg-body>*{max-width:none}
+.dtabs button{font-size:clamp(13px,3.7vw,18px);padding:4px 8px;line-height:1.05;white-space:normal}
+.shop-dialog>div{max-width:none;padding:0;font-size:16px;justify-content:normal}
+.shop-dialog>.dlg-body{display:block}
+.shop-dialog>.dlg-act{display:grid;gap:8px}
+.shop-dialog[open]{padding:26px 24px}
+
+/* Diamantstapel ohne Inline-Stile (Content-Security-Policy) */
+.dstack.l1 i:nth-child(1){transform:translate(calc(-50% + 0px),calc(-50% + 0px))}
+.dstack.l2 i:nth-child(1){transform:translate(calc(-50% + -9px),calc(-50% + 4px))}
+.dstack.l2 i:nth-child(2){transform:translate(calc(-50% + 8px),calc(-50% + 0px))}
+.dstack.l3 i:nth-child(1){transform:translate(calc(-50% + -11px),calc(-50% + 6px))}
+.dstack.l3 i:nth-child(2){transform:translate(calc(-50% + 0px),calc(-50% + -2px))}
+.dstack.l3 i:nth-child(3){transform:translate(calc(-50% + 11px),calc(-50% + 6px))}
+.dstack.l4 i:nth-child(1){transform:translate(calc(-50% + -12px),calc(-50% + 8px))}
+.dstack.l4 i:nth-child(2){transform:translate(calc(-50% + 0px),calc(-50% + 6px))}
+.dstack.l4 i:nth-child(3){transform:translate(calc(-50% + 12px),calc(-50% + 8px))}
+.dstack.l4 i:nth-child(4){transform:translate(calc(-50% + -6px),calc(-50% + -4px))}
+.dstack.l4 i:nth-child(5){transform:translate(calc(-50% + 6px),calc(-50% + -5px))}
+.dstack.l5 i:nth-child(1){transform:translate(calc(-50% + -15px),calc(-50% + 10px))}
+.dstack.l5 i:nth-child(2){transform:translate(calc(-50% + -5px),calc(-50% + 9px))}
+.dstack.l5 i:nth-child(3){transform:translate(calc(-50% + 5px),calc(-50% + 10px))}
+.dstack.l5 i:nth-child(4){transform:translate(calc(-50% + 15px),calc(-50% + 9px))}
+.dstack.l5 i:nth-child(5){transform:translate(calc(-50% + -10px),calc(-50% + -1px))}
+.dstack.l5 i:nth-child(6){transform:translate(calc(-50% + 0px),calc(-50% + -2px))}
+.dstack.l5 i:nth-child(7){transform:translate(calc(-50% + 10px),calc(-50% + -1px))}
+.dstack.l5 i:nth-child(8){transform:translate(calc(-50% + 0px),calc(-50% + -12px))}
