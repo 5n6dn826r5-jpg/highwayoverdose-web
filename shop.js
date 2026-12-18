@@ -196,6 +196,7 @@ function errText(r) {
     closed: tr('Der Verkauf ist noch nicht freigeschaltet.', 'Sales are not enabled yet.'),
     owned: tr('Du hast den Premium-Pass schon.', 'You already have the Premium Pass.'),
     player: tr('Dein Online-Profil passt nicht. Öffne einmal das Spiel mit diesem Konto.', 'Your online profile does not match. Open the game once with this account.'),
+    profil: tr('Dein Fahrerprofil ist noch nicht online. Öffne einmal das Spiel mit diesem Konto und leg einen Namen fest. Es wurde nichts gebucht.', 'Your driver profile is not online yet. Open the game once with this account and choose a name. Nothing was charged.'),
     auth: tr('Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.', 'Your session expired. Please sign in again.') })[r.err]
     || tr('Das hat nicht geklappt. Es wurde nichts gebucht.', 'That did not work. Nothing was charged.');
 }
