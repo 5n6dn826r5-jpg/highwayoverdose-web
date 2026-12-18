@@ -353,3 +353,9 @@ form small{display:block;color:#aeb5bf;font-size:14px;line-height:1.45}
 .driver-stats dt{color:#c5cbd6;font-size:16px}
 .driver-stats dd{text-align:right;font:italic 700 24px Cond,sans-serif;font-variant-numeric:tabular-nums}
 @media(max-width:800px){.driver-area{margin-top:24px}.driver-bay figure img{height:min(47vw,260px)}.driver-bay figcaption span{font-size:13px}.driver-bay nav{gap:12px 18px}}
+
+.live.soon{display:flex;flex-direction:column;align-items:center;cursor:default}
+.live.soon small{font:500 12px/1 Barlow,sans-serif;color:#b8bdc6;letter-spacing:.01em;margin-bottom:6px}
+.live.soon.google small{margin-bottom:-3px}
+.stores:has(.soon){align-items:flex-start}
+.stores .live.soon{margin-block:0}

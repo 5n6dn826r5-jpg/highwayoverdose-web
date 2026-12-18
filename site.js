@@ -36,15 +36,22 @@
   // Keine Verbindungen zu den Stores vor dem Klick.
   for(const el of all('.store')){
     const name=el.dataset.platform, apple=name==='apple';
-    let url;try{url=new URL(storeLinks[name]);}catch{continue;}
-    const valid=apple?url.hostname==='apps.apple.com'&&/\/id[0-9]+\/?$/.test(url.pathname)
-      :url.hostname==='play.google.com'&&url.pathname==='/store/apps/details'&&!!url.searchParams.get('id');
-    if(!valid || url.protocol!=='https:' || url.username || url.password)continue;
-    const link=document.createElement('a'), badge=new Image();
-    link.className='live '+name;link.href=url.href;
+    let url=null,valid=false;try{url=new URL(storeLinks[name]);}catch{}
+    if(url)valid=(apple?url.hostname==='apps.apple.com'&&/\/id[0-9]+\/?$/.test(url.pathname)
+      :url.hostname==='play.google.com'&&url.pathname==='/store/apps/details'&&!!url.searchParams.get('id'))
+      &&url.protocol==='https:'&&!url.username&&!url.password;
+    const badge=new Image();
     badge.alt=apple?tr('Laden im App Store','Download on the App Store'):tr('Jetzt bei Google Play','Get it on Google Play');
     badge.src='media/badges/'+lang+(apple?'-app.svg':'-google.png');
-    link.append(badge);el.replaceWith(link);
+    let box;
+    if(valid){box=document.createElement('a');box.href=url.href;box.className='live '+name;box.append(badge);}
+    else{
+      // Noch kein Store-Eintrag: Abzeichen mit Hinweis, nicht anklickbar.
+      box=document.createElement('span');box.className='live soon '+name;
+      const note=document.createElement('small');note.textContent=tr('Demnächst','Coming soon');
+      badge.alt+=tr(' – demnächst',' – coming soon');box.append(note,badge);
+    }
+    el.replaceWith(box);
   }
   function controls(root,move){
     one('.prev',root).addEventListener('click',()=>move(-1));one('.next',root).addEventListener('click',()=>move(1));
